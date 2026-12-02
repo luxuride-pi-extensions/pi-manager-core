@@ -43,9 +43,9 @@ const CONSUMERS = [
 	{ repo: "pi-blender", set: "BLENDER_MANAGER_ROSTER", prompt: "blender/agents/blender-manager.md" },
 	{ repo: "pi-unity-vrchat", set: "UNITY_MANAGER_ROSTER", prompt: "unity/agents/unity-manager.md" },
 	{
-		repo: "pi-unity-blender",
-		set: "UNITY_BLENDER_MANAGER_ROSTER",
-		prompt: "agents/unity-blender-manager.md",
+		repo: "pi-interplatform",
+		set: "INTERPLATFORM_MANAGER_ROSTER",
+		prompt: "agents/interplatform-manager.md",
 	},
 ];
 

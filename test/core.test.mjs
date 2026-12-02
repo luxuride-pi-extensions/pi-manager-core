@@ -211,7 +211,7 @@ writeFileSync(join(sideDir, "agents", "exchange.md"), "## EXCHANGE MARKER\n");
 {
 	const prompt = core.composeManagerPrompt({
 		connectorPath: goodPrompt,
-		connectorRole: "unity-blender manager",
+		connectorRole: "interplatform manager",
 		sides: [{ label: "Fake side", extension: "pi-fake", primary: join("agents", "fake-manager.md"), extra: join("agents", "exchange.md"), extensionDir: sideDir }],
 	});
 
@@ -729,8 +729,8 @@ function commandCtx(pi, idle) {
 	// with no onExit reported a successful exit on a session that was never
 	// engaged -- and every notification is something the model reads and believes.
 	const defaultPi = makeCommandPi();
-	core.registerExitCommand(defaultPi, { name: "unity-blender-exit" });
-	await defaultPi.commands.get("unity-blender-exit").handler("", commandCtx(defaultPi, true));
+	core.registerExitCommand(defaultPi, { name: "interplatform-exit" });
+	await defaultPi.commands.get("interplatform-exit").handler("", commandCtx(defaultPi, true));
 	check("an exit command with no onExit refuses rather than claiming success", defaultPi.notices.at(-1)?.includes("Not in manager mode") === true, defaultPi.notices.join(" | "));
 
 	// A non-function onExit is the same bug arriving by another route.
@@ -783,8 +783,8 @@ function commandCtx(pi, idle) {
 	// A fallbackTask makes a bare call meaningful (the binder opens by asking
 	// for status), and must not be empty-string-coerced into a dropped message.
 	const fallbackPi = makeCommandPi();
-	core.registerEngageCommand(fallbackPi, { name: "unity-blender", fallbackTask: "Show me the status of both bridges." });
-	await fallbackPi.commands.get("unity-blender").handler("", commandCtx(fallbackPi, true));
+	core.registerEngageCommand(fallbackPi, { name: "interplatform", fallbackTask: "Show me the status of both bridges." });
+	await fallbackPi.commands.get("interplatform").handler("", commandCtx(fallbackPi, true));
 	check("a bare engage with a fallbackTask runs the fallback", fallbackPi.sent.at(-1)?.message === "Show me the status of both bridges.");
 
 	// getArgumentCompletions is FORWARDED, never wrapped: pi's hook takes the raw
@@ -982,15 +982,15 @@ if (!haveExtensionsDir) {
 		check(
 			`the install name ${name} exists under ${extensionsDir}`,
 			existsSync(join(extensionsDir, name)),
-			"pi installs the binder as unity-blender while its package is pi-unity-blender; if this fails, that difference has been changed",
+			"pi installs the hub as interplatform while its package is pi-interplatform; if this fails, that difference has been changed",
 		);
 	}
 }
 // And the reverse trap, stated as an assertion so "fixing" it fails here.
 check(
-	"the binder's install name is unity-blender, not its package name pi-unity-blender",
-	extensionEntry.CONSUMER_EXTENSION_DIRS.includes("unity-blender") &&
-		!extensionEntry.CONSUMER_EXTENSION_DIRS.includes("pi-unity-blender"),
+	"the hub's install name is interplatform, not its package name pi-interplatform",
+	extensionEntry.CONSUMER_EXTENSION_DIRS.includes("interplatform") &&
+		!extensionEntry.CONSUMER_EXTENSION_DIRS.includes("pi-interplatform"),
 );
 
 // getCoreHealth must look where pi actually keeps extensions. It used to build
@@ -1045,7 +1045,7 @@ try {
 	process.env.PI_AGENT_DIR = mkdtempSync(join(tmpdir(), "manager-core-empty-"));
 	fakePi.startSession({}, { ui: { notify: (m) => notified.push(m) } });
 	check("session_start warns when a consumer really is missing", notified.length === 1, notified.join("; "));
-	check("the warning names the missing consumer", /unity-blender is not installed/.test(notified[0] ?? ""), notified[0]);
+	check("the warning names the missing consumer", /interplatform is not installed/.test(notified[0] ?? ""), notified[0]);
 } finally {
 	if (savedAgentDir === undefined) delete process.env.PI_AGENT_DIR;
 	else process.env.PI_AGENT_DIR = savedAgentDir;

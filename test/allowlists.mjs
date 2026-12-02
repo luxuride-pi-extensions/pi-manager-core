@@ -58,8 +58,8 @@ const EXTENSIONS = [
 		refusesImageReads: false,
 	},
 	{
-		dir: "pi-unity-blender",
-		prompt: "agents/unity-blender-manager.md",
+		dir: "pi-interplatform",
+		prompt: "agents/interplatform-manager.md",
 		roster: ["blender-worker", "unity-worker"],
 		refusesImageReads: true,
 	},

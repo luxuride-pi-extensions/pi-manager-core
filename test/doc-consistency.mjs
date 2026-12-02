@@ -79,7 +79,7 @@ const AMBIENT_TOOLS = new Set([
  *
  * `readmeTools` differs per extension because there is no house style to copy:
  * pi-unity-vrchat documents one tool per table row, pi-blender has a single prose
- * bullet listing all thirteen, and pi-unity-blender has no inventory at all, so
+ * bullet listing all thirteen, and pi-interplatform has no inventory at all, so
  * its scan runs over every backticked name. `readmeSkip` drops sections that
  * mention tools in passing (a worked example is prose about a flow, and its
  * names are the ones most likely to be abbreviated or partial).
@@ -135,13 +135,13 @@ const EXTENSIONS = [
 		readmeSkip: [],
 	},
 	{
-		repo: "pi-unity-blender",
+		repo: "pi-interplatform",
 		// The binder's prompt is composed of its own connector plus the two side
 		// manager prompts, so the connector is what this scans; the side prompts
 		// live in the other two repos and are scanned there.
-		managerPrompt: "agents/unity-blender-manager.md",
-		childPrompts: ["agents/unity-blender-reference-describer.md"],
-		readmeTools: /`((?:unity_blender|unity|blender|vrchat)[a-z_]*)`/g,
+		managerPrompt: "agents/interplatform-manager.md",
+		childPrompts: ["agents/interplatform-reference-describer.md"],
+		readmeTools: /`((?:interplatform|unity_blender|unity|blender|vrchat)_[a-z_]+)`/g,
 		readmeSkip: [],
 		/**
 		 * The binder registers only the `unity_blender_*` tools. Every other tool
@@ -242,14 +242,25 @@ for (const {
 	// the neighbour's own registration rather than a hardcoded list, so a tool
 	// renamed there is not silently unresolvable here.
 	let alsoRegistered = new Set();
+	// Whether every neighbour could actually be read. A tool name that lives in
+	// an unreadable neighbour is not a name this repository got wrong, so the two
+	// checks that resolve names against the neighbours below report a SKIP for
+	// that reason instead of a failure. Reporting it as a failure reads as "the
+	// prompt names a tool nothing registers" -- true of the resolution, false of
+	// the code -- and the reader then hunts a defect in the wrong repository.
+	let neighboursReadable = true;
 	for (const neighbour of alsoProvidedBy) {
 		try {
 			for (const name of await registeredTools(neighbour)) alsoRegistered.add(name);
 		} catch (error) {
+			neighboursReadable = false;
 			check(`${repo}: ${neighbour} loads to resolve its tools`, false, String(error));
 		}
 	}
 	const resolvable = new Set([...registered, ...alsoRegistered]);
+	const UNVERIFIED = neighboursReadable
+		? null
+		: `a neighbour extension could not be loaded (${alsoProvidedBy.join(", ")}), so its tool names cannot be resolved here`;
 
 	// --- the manager prompt vs what is actually registered ---------------
 	const promptPath = join(dir, managerPrompt);
@@ -270,11 +281,13 @@ for (const {
 		.filter((name) => !advised.includes(name));
 
 	const missingFromPrompt = advised.filter((name) => !resolvable.has(name));
-	check(
-		`${repo}: every tool the manager prompt names is registered`,
-		missingFromPrompt.length === 0,
-		`the prompt advises calling: ${missingFromPrompt.join(", ")}`,
-	);
+	if (UNVERIFIED) skipped.push(`${repo}: prompt tool names NOT VERIFIED — ${UNVERIFIED}`);
+	else
+		check(
+			`${repo}: every tool the manager prompt names is registered`,
+			missingFromPrompt.length === 0,
+			`the prompt advises calling: ${missingFromPrompt.join(", ")}`,
+		);
 	check(`${repo}: the manager prompt names some tools`, advised.length > 0, `${advised.length} names`);
 	check(
 		`${repo}: the manager prompt names no tool outside backticks`,
@@ -336,11 +349,13 @@ for (const {
 	const readme = withoutSections(readFileSync(readmePath, "utf8"), readmeSkip);
 	const documented = new Set([...readme.matchAll(readmeTools)].map((m) => m[1]));
 	const documentedNotRegistered = [...documented].filter((name) => !resolvable.has(name));
-	check(
-		`${repo}: every tool the README names is registered`,
-		documentedNotRegistered.length === 0,
-		`documented but never registered: ${documentedNotRegistered.join(", ")}`,
-	);
+	if (UNVERIFIED) skipped.push(`${repo}: README tool names NOT VERIFIED — ${UNVERIFIED}`);
+	else
+		check(
+			`${repo}: every tool the README names is registered`,
+			documentedNotRegistered.length === 0,
+			`documented but never registered: ${documentedNotRegistered.join(", ")}`,
+		);
 	check(`${repo}: the README actually names tools`, documented.size > 0, `${documented.size} names`);
 
 	// The other direction, which the original pi-unity-vrchat test also asserted: a

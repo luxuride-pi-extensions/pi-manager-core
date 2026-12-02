@@ -33,7 +33,7 @@ import { fileURLToPath } from "node:url";
 
 const REPO_ROOT = join(fileURLToPath(new URL(".", import.meta.url)), "..");
 const CORE_NAME = "@luxuride-pi/manager-core";
-const CONSUMERS = ["pi-blender", "pi-unity-vrchat", "pi-unity-blender"];
+const CONSUMERS = ["pi-blender", "pi-unity-vrchat", "pi-interplatform"];
 const REQUIRED = process.env.PI_REQUIRE_CONSUMERS === "1";
 
 const failures = [];

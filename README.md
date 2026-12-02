@@ -8,7 +8,7 @@ stamps agent templates.
 This extension registers **no tools and no commands**, and it is hidden. It
 exists so the extensions that use it — [pi-blender](../pi-blender),
 [pi-unity-vrchat](../pi-unity-vrchat) and
-[pi-unity-blender](../pi-unity-blender) — have a single installed directory to
+[pi-interplatform](../pi-interplatform) — have a single installed directory to
 resolve shared behaviour from, and so there is exactly one place where that
 core's presence is checked.
 
@@ -52,7 +52,7 @@ shared core installed: yes  (~/.pi/agent/extensions/manager-core/shared/core.js)
 
 pi-blender  shared core  <- ~/.pi/agent/extensions/manager-core
 pi-unity-vrchat    shared core  <- ~/.pi/agent/extensions/manager-core
-pi-unity-blender shared core  <- ~/.pi/agent/extensions/manager-core
+pi-interplatform shared core  <- ~/.pi/agent/extensions/manager-core
 
 OK: every consumer loads the shared core (~/.pi/agent/extensions/manager-core)
 ```

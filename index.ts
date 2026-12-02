@@ -72,17 +72,18 @@ export interface CoreHealth {
  * The directory names pi installs the three consumers under, in the order they
  * are reported.
  *
- * READ THIS BEFORE "FIXING" unity-blender to pi-unity-blender.
+ * READ THIS BEFORE "FIXING" interplatform to pi-interplatform.
  *
- * The binder's package.json says `"name": "pi-unity-blender"`, and pi installs
- * it as `unity-blender`. Both names are real and they are not the same string,
+ * The hub's package.json says `"name": "pi-interplatform"`, and pi installs it
+ * as `interplatform` (it was `pi-unity-blender` / `unity-blender` before the
+ * Godot leg landed, and the install name moved with the package). The package
+ * name and the install name are both real and they are not the same string,
  * because the install name comes from the directory pi is given rather than
- * from the package's own `name`. Confirmed on disk: `<agent-dir>/extensions`
- * holds `pi-blender`, `pi-unity-vrchat` and `unity-blender`. So the two names here are
- * deliberate and "correcting" the third to match its package name breaks the
- * install check AND composeManagerPrompt's side lookup in the same stroke --
- * which is why they are declared once, exported, and asserted against the real
- * extensions dir in test/core.test.mjs rather than left as literals twice.
+ * from the package's own `name`. So the two names here are deliberate and
+ * "correcting" the third to match its package name breaks the install check AND
+ * composeManagerPrompt's side lookup in the same stroke -- which is why they are
+ * declared once, exported, and asserted against the real extensions dir in
+ * test/core.test.mjs rather than left as literals twice.
  *
  * The SAME two names are needed by `shared/prompts.js`
  * `composeManagerPrompt({sides})`, where `side.extension` is this install name.
@@ -92,7 +93,7 @@ export interface CoreHealth {
  * one place the list is still written twice, and the test above is what keeps
  * the two copies from drifting.
  */
-export const CONSUMER_EXTENSION_DIRS: readonly string[] = ["pi-blender", "pi-unity-vrchat", "unity-blender"];
+export const CONSUMER_EXTENSION_DIRS: readonly string[] = ["pi-blender", "pi-unity-vrchat", "interplatform"];
 
 /** Report whether the core is usable and who is using it. Read-only. */
 export function getCoreHealth(piAgentDir: string): CoreHealth {

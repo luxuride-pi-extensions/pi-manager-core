@@ -54,7 +54,7 @@ const PACKAGES = [
 	{ repo: "pi-manager-core", entry: "index.ts" },
 	{ repo: "pi-blender", entry: "index.ts" },
 	{ repo: "pi-unity-vrchat", entry: "index.ts" },
-	{ repo: "pi-unity-blender", entry: "index.ts" },
+	{ repo: "pi-interplatform", entry: "index.ts" },
 ];
 
 /**
@@ -74,7 +74,7 @@ const ALWAYS_SHIP = ["core/", "scripts/", "agents/", "skills/"];
 const SKILL_DIRS = {
 	"pi-blender": ["blender/skills"],
 	"pi-unity-vrchat": ["unity/skills"],
-	"pi-unity-blender": ["skills"],
+	"pi-interplatform": ["skills"],
 };
 
 const checked = [];

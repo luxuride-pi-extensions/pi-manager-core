@@ -113,7 +113,7 @@ jobs:
     #   ok pi-manager-core declares a files allowlist (3 entries)
     #   skipped pi-blender (not checked out)
     #   skipped pi-unity-vrchat (not checked out)
-    #   skipped pi-unity-blender (not checked out)
+    #   skipped pi-interplatform (not checked out)
     #   1 of 4 package(s) clean, 0 problem(s)
     #
     # which is green and has checked one of the four. That is the failure mode
@@ -133,11 +133,11 @@ jobs:
       #
       #   skipped pi-blender (not checked out)
       #   skipped pi-unity-vrchat (not checked out)
-      #   skipped pi-unity-blender (not checked out)
+      #   skipped pi-interplatform (not checked out)
       #   1 of 4 package(s) clean, 0 problem(s)
       #
       # while the logs above it showed three successful clones into
-      # projects/pi-blender, projects/pi-unity-vrchat and projects/pi-unity-blender.
+      # projects/pi-blender, projects/pi-unity-vrchat and projects/pi-interplatform.
       # Green, and looking at one of the four.
       #
       # Being the first checkout also matters: a bare `actions/checkout` runs
@@ -210,8 +210,8 @@ jobs:
       - uses: actions/checkout@v5
         if: steps.wired.outputs.wired == 'true'
         with:
-          repository: luxuride-pi-extensions/pi-unity-blender
-          path: projects/pi-unity-blender
+          repository: luxuride-pi-extensions/pi-interplatform
+          path: projects/pi-interplatform
           ref: master
           token: ${{ secrets.CONSUMER_TOKEN }}
 
@@ -329,7 +329,7 @@ jobs:
         # Fastest first, so a broken core reports its cheapest consumer before
         # it waits on two installs. No other ordering matters: with every
         # consumer checked out below, each job is independent.
-        repo: [pi-blender, pi-unity-blender, pi-unity-vrchat]
+        repo: [pi-blender, pi-interplatform, pi-unity-vrchat]
     steps:
       # NEITHER checkout can be a bare `uses: actions/checkout@v5` here, and
       # the reason is the same one that kills a bare checkout in the `core` job
@@ -403,13 +403,13 @@ jobs:
       #
       #   consumer suites (pi-unity-vrchat)
       #     Error: Cannot find module '.../extensions/unity-blender/index.ts'
-      #   consumer suites (pi-unity-blender)
+      #   consumer suites (pi-interplatform)
       #     FAIL no load-failure notice -- a side prompt failed to load
       #     11 passed, 4 failed
       #
       # Both suites need the OTHER consumers beside them. pi-unity-vrchat's
       # engagement-test.mjs imports the binder's index.ts by ABSOLUTE path
-      # (test/paths.mjs:153), and pi-unity-blender's manager-prompt.mjs:105
+      # (test/paths.mjs:153), and pi-interplatform's manager-prompt.mjs:105
       # reads pi-blender's manager prompt out of $PI_AGENT_DIR/extensions/.
       # test/consumers.sh already links whatever is present and skips the rest,
       # so with one consumer checked out it silently produced a run with no
@@ -443,8 +443,8 @@ jobs:
       - uses: actions/checkout@v5
         if: steps.wired.outputs.wired == 'true'
         with:
-          repository: luxuride-pi-extensions/pi-unity-blender
-          path: projects/pi-unity-blender
+          repository: luxuride-pi-extensions/pi-interplatform
+          path: projects/pi-interplatform
           ref: master
           token: ${{ secrets.CONSUMER_TOKEN }}
 
